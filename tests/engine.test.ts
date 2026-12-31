@@ -10,3 +10,12 @@ describe('performance simulation',()=>{
  it('warns about aggressive setups',()=>expect(simulate(golf,{...defaultTune,boost:1.5,ignition:10}).warnings.length).toBeGreaterThan(0));
  it('keeps reliability in range',()=>expect(simulate(golf,{...defaultTune,boost:1.5,ignition:10}).reliability).toBeGreaterThanOrEqual(5));
 });
+
+for (const vehicle of vehicles) {
+ it('matches stock peaks for '+vehicle.id,()=>{
+  const result=simulate(vehicle,defaultTune);
+  expect(Math.max(...result.curve.map(p=>p.hp))).toBe(result.hp);
+  expect(result.hp).toBe(vehicle.baseHp);
+  expect(Math.max(...result.curve.map(p=>p.torque))).toBe(vehicle.baseTorque);
+ });
+}

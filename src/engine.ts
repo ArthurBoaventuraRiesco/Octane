@@ -16,9 +16,18 @@ export function simulate(v:Vehicle,t:Tune):Result{
  const fuelFactor=1-Math.min(0.18,Math.abs(t.fuel-(boost*2))*0.007);
  const gain=1+boost*(v.turbo?0.32:0)+(t.intake?0.025:0)+(t.exhaust?0.035:0)+(t.intercooler&&boost>0.3?0.02:0)+t.ignition*0.004;
  const reliability=Math.max(5,Math.min(100,Math.round(98-thermalRisk-Math.max(0,boost-0.8)*18+(t.cooling-50)*0.13)));
- const hp=Math.round(v.baseHp*gain*fuelFactor*(reliability<35?0.9:1));
- const torque=Math.round(v.baseTorque*(1+(gain-1)*1.08)*fuelFactor);
- const curve=Array.from({length:13},(_,i)=>{const rpm=1500+i*(v.redline-1500)/12;const normalized=rpm/v.redline;const torqueShape=0.55+0.45*Math.exp(-Math.pow((normalized-0.58)/0.36,2));const tq=torque*torqueShape;return {rpm:Math.round(rpm),torque:Math.round(tq),hp:Math.round(tq*rpm/7023)};});
+ const requestedHp=Math.round(v.baseHp*gain*fuelFactor*(reliability<35?0.9:1));
+ const requestedTorque=Math.round(v.baseTorque*(1+(gain-1)*1.08)*fuelFactor);
+ const hpFactor=7121; // mechanical hp from torque (Nm) and RPM
+ const endTorque=Math.min(requestedTorque,requestedHp*hpFactor/v.redline);
+ const curve=Array.from({length:13},(_,i)=>{
+   const rpm=Math.round(1500+i*(v.redline-1500)/12);
+   const shape=i<=5?requestedTorque*(0.55+0.45*i/5):requestedTorque+(endTorque-requestedTorque)*(i-5)/7;
+   const tq=Math.min(shape,requestedHp*hpFactor/rpm);
+   return {rpm,torque:Math.round(tq),hp:Math.round(tq*rpm/hpFactor)};
+ });
+ const hp=Math.max(...curve.map(p=>p.hp));
+ const torque=Math.max(...curve.map(p=>p.torque));
  const warnings:string[]=[];
  if(!v.turbo&&t.boost>0)warnings.push('Ajuste de pressão ignorado: este motor é aspirado.');
  if(boost>0.7&&!t.intercooler)warnings.push('Temperatura de admissão elevada: considere um intercooler.');
