@@ -13,6 +13,7 @@ Interactive educational car preparation and ECU remapping simulator. Modify a vi
 - Intake, exhaust and intercooler upgrades.
 - Reliability indicator, risk warnings and JSON setup export.
 - Responsive dashboard and unit tests.
+- Persistent vehicle garage: save, load and delete named builds with the API.
 
 ## Run in Codespaces
 
@@ -25,7 +26,7 @@ Open port **5173** in the Codespaces Ports panel. Run `npm test` for tests or `n
 
 ## Tech stack
 
-React 18, TypeScript, Vite, Recharts, Lucide. Java 21 / Spring Boot 3 provides a versioned REST API; React uses it when available and falls back to local calculations. See [backend/README.md](backend/README.md) for startup, API and test instructions. PostgreSQL persistence and calibrated vehicle models remain planned.
+React 18, TypeScript, Vite, Recharts, Lucide. Java 21 / Spring Boot 3 provides a versioned REST API; React uses it when available and falls back to local calculations. See [backend/README.md](backend/README.md) for startup, API and test instructions. Saved builds persist in an H2 file by default, with optional PostgreSQL via Docker Compose. Calibrated vehicle models remain planned.
 
 ## Roadmap
 
@@ -34,7 +35,7 @@ React 18, TypeScript, Vite, Recharts, Lucide. Java 21 / Spring Boot 3 provides a
 - [x] Virtual ECU controls and risk indicator
 - [x] Unit and API integration tests
 - [x] Spring Boot simulation API
-- [ ] PostgreSQL garage / saved builds
+- [x] PostgreSQL garage / saved builds
 - [ ] Torque model calibrated against documented manufacturer curves
 - [ ] Advanced thermal / AFR model and telemetry timeline
 - [ ] 3D engine visualization
