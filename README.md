@@ -17,7 +17,7 @@ Interactive educational car preparation and ECU remapping simulator. Modify a vi
 ## Run in Codespaces
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -25,15 +25,15 @@ Open port **5173** in the Codespaces Ports panel. Run `npm test` for tests or `n
 
 ## Tech stack
 
-React 18, TypeScript, Vite, Recharts, Lucide. Calculations currently run on the client. A Java/Spring Boot backend, data persistence and improved physics-based models are planned milestones, not yet implemented.
+React 18, TypeScript, Vite, Recharts, Lucide. Java 21 / Spring Boot 3 provides a versioned REST API; React uses it when available and falls back to local calculations. See [backend/README.md](backend/README.md) for startup, API and test instructions. PostgreSQL persistence and calibrated vehicle models remain planned.
 
 ## Roadmap
 
 - [x] V0.1 interactive dyno dashboard
 - [x] Preset preparation profiles
 - [x] Virtual ECU controls and risk indicator
-- [x] Unit tests
-- [ ] Spring Boot simulation API
+- [x] Unit and API integration tests
+- [x] Spring Boot simulation API
 - [ ] PostgreSQL garage / saved builds
 - [ ] Torque model calibrated against documented manufacturer curves
 - [ ] Advanced thermal / AFR model and telemetry timeline
